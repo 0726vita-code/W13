@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>來店打卡分享文產生器 - 毛小孩咖啡店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #52796f;
+      --primary-dark: #354f52;
+      --secondary: #84a98c;
+      --bg: #f6f8f5;
+      --card-bg: #ffffff;
+      --text-main: #2f3e46;
+      --text-muted: #52635d;
+      --border: #dce5de;
+      --shadow: 0 8px 24px rgba(47, 62, 70, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #eef4ef 0%, #e1ece3 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #b7cbbd;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #c8d9cd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      transition: background-color 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #f1f6f2;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fcfdfc;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      padding: 13px;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: #eef4ef;
+      color: var(--primary-dark);
+      border: 1px solid #c8d9cd;
+    }
+
+    .btn-secondary:hover {
+      background-color: #dce8df;
+    }
+
+    .output-group {
+      margin-top: 24px;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      background-color: #f6f8f5;
+    }
+
+    .copy-msg {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 700;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>✍️ 來店打卡分享文產生器</h1>
+      <p class="subtitle">填一填毛孩的名字與餐點，一鍵產生可愛的 IG / FB 打卡文案</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="pet-name">毛孩的名字</label>
+        <input type="text" id="pet-name" placeholder="例如：球球、麻糬">
+      </div>
+
+      <div class="form-group">
+        <label for="food">今天吃了什麼鮮食</label>
+        <select id="food">
+          <option value="舒肥雞胸肉佐南瓜泥">舒肥雞胸肉佐南瓜泥</option>
+          <option value="鮮蔬牛肉丸子">鮮蔬牛肉丸子</option>
+          <option value="手作地瓜燕麥小餅乾">手作地瓜燕麥小餅乾</option>
+          <option value="寵物專屬無糖羊奶昔">寵物專屬無糖羊奶昔</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mood">最喜歡這裡的什麼（可自由修改）</label>
+        <input type="text" id="mood" placeholder="例如：鮮食完全無調味吃得好安心，森林系環境超好拍！">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="generateText()">產生打卡文字</button>
+        <button class="btn btn-secondary" onclick="copyText()">一鍵複製</button>
+      </div>
+
+      <div class="output-group">
+        <label for="output">產生的打卡文案</label>
+        <textarea id="output" readonly placeholder="點選「產生打卡文字」後，這裡會出現可以複製的內容..."></textarea>
+        <div id="copy-msg" class="copy-msg"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function generateText() {
+      const petName = document.getElementById('pet-name').value.trim() || '我家毛孩';
+      const food = document.getElementById('food').value;
+      const mood = document.getElementById('mood').value.trim() || '環境超舒服，鮮食也吃得超開心！';
+
+      const text = `今天帶 ${petName} 來「毛小孩咖啡店」約會啦！🌿🐾\n` +
+                   `點了店裡招牌的「${food}」，${petName} 一口接一口吃光光～\n` +
+                   `${mood}\n\n` +
+                   `#毛小孩咖啡店 #寵物友善咖啡廳 #毛孩鮮食 #寵物日常`;
+
+      document.getElementById('output').value = text;
+      document.getElementById('copy-msg').textContent = '';
+    }
+
+    function copyText() {
+      const output = document.getElementById('output');
+      if (!output.value) {
+        alert('請先點選「產生打卡文字」喔！');
+        return;
+      }
+      navigator.clipboard.writeText(output.value).then(() => {
+        document.getElementById('copy-msg').textContent = '✅ 已經複製好了，可以去貼上囉！';
+      });
+    }
+  </script>
+</body>
+</html>

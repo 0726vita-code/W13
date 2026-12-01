@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>毛孩鮮食份量計算機 - 毛小孩咖啡店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #52796f;
+      --primary-dark: #354f52;
+      --secondary: #84a98c;
+      --bg: #f6f8f5;
+      --card-bg: #ffffff;
+      --text-main: #2f3e46;
+      --text-muted: #52635d;
+      --border: #dce5de;
+      --shadow: 0 8px 24px rgba(47, 62, 70, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #eef4ef 0%, #e1ece3 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #b7cbbd;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #c8d9cd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      transition: background-color 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #f1f6f2;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fcfdfc;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      background-color: #f1f6f2;
+      border-radius: 14px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .result-item {
+      background: #fff;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .result-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🍲 毛孩鮮食份量計算機</h1>
+      <p class="subtitle">輸入毛孩體重與活動量，幫你估算每日建議熱量與鮮食克數</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="weight">毛孩體重（公斤）</label>
+        <input type="number" id="weight" placeholder="例如：5.5" min="0.5" max="80" step="0.1">
+      </div>
+
+      <div class="form-group">
+        <label for="activity">日常活動量</label>
+        <select id="activity">
+          <option value="1.4">一般居家（已結紮成犬 / 室內貓）</option>
+          <option value="1.6">活潑好動（每天散步或玩耍）</option>
+          <option value="1.2">需要減重或較少活動</option>
+          <option value="2.0">成長期幼犬 / 幼貓</option>
+        </select>
+      </div>
+
+      <button class="btn" onclick="calculate()">開始計算</button>
+
+      <div id="result" class="result-box">
+        <div class="result-title">計算結果</div>
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="result-label">每日建議熱量</div>
+            <div class="result-value" id="kcal-value">0 大卡</div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">每日鮮食約需</div>
+            <div class="result-value" id="gram-value">0 克</div>
+          </div>
+        </div>
+        <p class="note">💡 鮮食約以每 100 克 130 大卡估算；若搭配乾糧或零食，請酌量減少喔！</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function calculate() {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const factor = parseFloat(document.getElementById('activity').value);
+
+      if (!weight || weight <= 0) {
+        alert('請先輸入正確的毛孩體重喔！');
+        return;
+      }
+
+      // 靜止能量需求 RER = 70 * (體重 ^ 0.75)
+      const rer = 70 * Math.pow(weight, 0.75);
+      const dailyKcal = Math.round(rer * factor);
+      // 鮮食平均約 130 kcal / 100g
+      const dailyGrams = Math.round((dailyKcal / 130) * 100);
+
+      document.getElementById('kcal-value').textContent = dailyKcal + ' 大卡';
+      document.getElementById('gram-value').textContent = dailyGrams + ' 克';
+      document.getElementById('result').classList.add('show');
+    }
+  </script>
+</body>
+</html>

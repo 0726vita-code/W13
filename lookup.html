@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鮮食點心成分查詢 - 毛小孩咖啡店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #52796f;
+      --primary-dark: #354f52;
+      --secondary: #84a98c;
+      --bg: #f6f8f5;
+      --card-bg: #ffffff;
+      --text-main: #2f3e46;
+      --text-muted: #52635d;
+      --border: #dce5de;
+      --shadow: 0 8px 24px rgba(47, 62, 70, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #eef4ef 0%, #e1ece3 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #b7cbbd;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #c8d9cd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      transition: background-color 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #f1f6f2;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fcfdfc;
+      margin-bottom: 20px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .detail-box {
+      padding: 20px;
+      background-color: #f1f6f2;
+      border-radius: 14px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .detail-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .detail-row {
+      margin-bottom: 10px;
+    }
+
+    .detail-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #c8d9cd;
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🔍 鮮食點心成分查詢</h1>
+      <p class="subtitle">選擇店內任一款鮮食點心，馬上查看食材成分與適合對象</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <label for="snack-select">請選擇要查詢的鮮食點心</label>
+      <select id="snack-select" onchange="showDetail()">
+        <option value="chicken">舒肥雞胸肉佐南瓜泥（$140）</option>
+        <option value="beef">鮮蔬牛肉丸子（$160）</option>
+        <option value="cookie">手作地瓜燕麥小餅乾（$90）</option>
+        <option value="milk">寵物專屬無糖羊奶昔（$80）</option>
+      </select>
+
+      <div id="detail-box" class="detail-box"></div>
+    </div>
+  </main>
+
+  <script>
+    const snacks = {
+      chicken: {
+        name: '舒肥雞胸肉佐南瓜泥',
+        ingredients: '國產雞胸肉、台灣栗子南瓜、少許亞麻仁籽油',
+        nutrition: '低脂高蛋白、好消化，南瓜富含膳食纖維幫助腸胃蠕動',
+        suitable: '全齡犬貓皆可、腸胃敏感或需要控制體重的毛孩',
+        tip: '出餐時會切成好入口的小丁狀，牙口不好的高齡毛孩也能輕鬆吃！'
+      },
+      beef: {
+        name: '鮮蔬牛肉丸子',
+        ingredients: '草飼牛絞肉、紅蘿蔔、花椰菜、雞蛋',
+        nutrition: '豐富鐵質與優質蛋白質，幫助維持肌肉量與活力',
+        suitable: '活動量大的成犬、挑嘴毛孩',
+        tip: '純手工捏製蒸熟，無任何澱粉填充物，若對牛肉過敏請改選雞肉款喔。'
+      },
+      cookie: {
+        name: '手作地瓜燕麥小餅乾',
+        ingredients: '台農 57 號黃地瓜、無糖燕麥片、有機蛋黃',
+        nutrition: '天然甜味與豐富維生素，無糖無鹽低負擔',
+        suitable: '犬貓皆可當作獎勵小點心',
+        tip: '低溫烘焙口感酥脆，也可剝成小塊當作訓練獎勵。'
+      },
+      milk: {
+        name: '寵物專屬無糖羊奶昔',
+        ingredients: '純淨寵物專用羊奶粉、溫開水',
+        nutrition: '接近母乳成分，低乳糖不易拉肚子，補水又補鈣',
+        suitable: '不愛喝水的毛孩、幼犬幼貓或高齡毛孩',
+        tip: '上桌時為微溫狀態，夏天也可請店員調整為常溫。'
+      }
+    };
+
+    function showDetail() {
+      const key = document.getElementById('snack-select').value;
+      const item = snacks[key];
+      document.getElementById('detail-box').innerHTML = `
+        <div class="detail-title">${item.name}</div>
+        <div class="detail-row"><span class="badge">主要食材</span> ${item.ingredients}</div>
+        <div class="detail-row"><span class="badge">營養特色</span> ${item.nutrition}</div>
+        <div class="detail-row"><span class="badge">適合對象</span> ${item.suitable}</div>
+        <div class="detail-row"><span class="badge">貼心提醒</span> ${item.tip}</div>
+      `;
+    }
+
+    showDetail();
+  </script>
+</body>
+</html>
