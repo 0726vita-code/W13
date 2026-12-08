@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #52796f;
-      --primary-dark: #354f52;
-      --secondary: #84a98c;
-      --bg: #f6f8f5;
+      --primary: #6f4e37;
+      --primary-dark: #4a3222;
+      --secondary: #a67c52;
+      --bg: #faf6f0;
       --card-bg: #ffffff;
-      --text-main: #2f3e46;
-      --text-muted: #52635d;
-      --border: #dce5de;
-      --shadow: 0 8px 24px rgba(47, 62, 70, 0.08);
+      --text-main: #3b281d;
+      --text-muted: #7a6254;
+      --border: #e6d8c8;
+      --shadow: 0 8px 24px rgba(74, 50, 34, 0.08);
       --radius: 18px;
     }
 
@@ -42,11 +42,57 @@
       padding: 0 20px;
     }
 
+    /* 頂部導覽列 */
+    .top-nav {
+      background-color: var(--primary-dark);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .top-nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .top-nav .nav-brand {
+      color: #faf6f0;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+
+    .top-nav .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav .nav-links a {
+      color: #e6d8c8;
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .top-nav .nav-links a:hover,
+    .top-nav .nav-links a.active {
+      background-color: var(--secondary);
+      color: #ffffff;
+    }
+
     /* 頂部 Header & 介紹 */
     header {
-      background: linear-gradient(135deg, #eef4ef 0%, #e1ece3 100%);
+      background: linear-gradient(135deg, #f3e8da 0%, #e6d3be 100%);
       padding: 48px 0 36px;
-      border-bottom: 2px dashed #b7cbbd;
+      border-bottom: 2px dashed #c8ad90;
       margin-bottom: 36px;
     }
 
@@ -349,6 +395,19 @@
 <body>
 
   <!-- 1. 最上面：店名、介紹、營業時間、預約電話 -->
+  <nav class="top-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-brand">☕ 毛小孩咖啡店</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">首頁介紹</a>
+        <a href="calc.html">鮮食份量計算</a>
+        <a href="copy.html">打卡分享文</a>
+        <a href="lookup.html">點心成分查詢</a>
+        <a href="member.html">會員專區</a>
+      </div>
+    </div>
+  </nav>
+
   <header>
     <div class="container">
       <div class="shop-title-badge">🌿 寵物友善咖啡廳</div>
@@ -496,7 +555,50 @@
         </div>
       </div>
     </section>
+    <section id="booking" style="margin-top: 40px;">
+      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);">
+        <h2 style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.5rem;">📅 線上預約訂位</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">想帶毛孩來喝咖啡、吃鮮食嗎？填寫下方資料即可預約座位（示範用表單）。</p>
+        <form id="bookingForm" style="display: grid; gap: 14px; max-width: 560px;">
+          <div>
+            <label for="ownerName" style="display: block; font-weight: 500; margin-bottom: 4px;">飼主姓名</label>
+            <input id="ownerName" type="text" required placeholder="例如：王小明" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;">
+          </div>
+          <div>
+            <label for="ownerPhone" style="display: block; font-weight: 500; margin-bottom: 4px;">聯絡電話</label>
+            <input id="ownerPhone" type="tel" required placeholder="例如：0912-345-678" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;">
+          </div>
+          <div>
+            <label for="petType" style="display: block; font-weight: 500; margin-bottom: 4px;">同行毛孩</label>
+            <select id="petType" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; background: #fff;">
+              <option value="小型犬">小型犬</option>
+              <option value="中大型犬">中大型犬</option>
+              <option value="貓咪">貓咪</option>
+              <option value="不帶毛孩（純喝咖啡）">不帶毛孩（純喝咖啡）</option>
+            </select>
+          </div>
+          <div>
+            <label for="visitDate" style="display: block; font-weight: 500; margin-bottom: 4px;">預約日期與時段</label>
+            <input id="visitDate" type="datetime-local" required style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;">
+          </div>
+          <button type="submit" style="background: var(--primary); color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;">送出預約</button>
+        </form>
+        <div id="bookingResult" style="display: none; margin-top: 16px; padding: 14px 18px; background: #f3e8da; border-left: 4px solid var(--primary); border-radius: 8px; color: var(--primary-dark); font-weight: 500;"></div>
+      </div>
+    </section>
   </main>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('ownerName').value;
+      var pet = document.getElementById('petType').value;
+      var result = document.getElementById('bookingResult');
+      result.textContent = '已收到 ' + name + ' 的預約（' + pet + '）！我們會盡快與您確認座位。';
+      result.style.display = 'block';
+      this.reset();
+    });
+  </script>
 
   <footer>
     <p>© 毛小孩咖啡店 · 寵物友善咖啡廳</p>
@@ -504,3 +606,4 @@
 
 </body>
 </html>
+
